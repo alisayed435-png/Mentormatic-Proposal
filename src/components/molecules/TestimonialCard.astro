@@ -1,0 +1,68 @@
+---
+/**
+ * TestimonialCard molecule component
+ * Display customer testimonial with quote and attribution
+ * 
+ * @component TestimonialCard
+ * @example
+ * ```astro
+ * <TestimonialCard
+ *   quote="Mentormatic helped me find the perfect advisor"
+ *   author="Jane Doe"
+ *   role="CEO, TechStartup"
+ * />
+ * ```
+ */
+
+import Avatar from '../atoms/Avatar.astro';
+import { getInitials } from '../../lib/mentors';
+
+export interface Props {
+  /** Testimonial quote text */
+  quote: string;
+  /** Author name */
+  author: string;
+  /** Author role/title */
+  role: string;
+  /** Additional CSS classes */
+  class?: string;
+}
+
+const {
+  quote,
+  author,
+  role,
+  class: className = '',
+} = Astro.props;
+
+const initials = getInitials(author);
+const avatarVariants: Array<'primary' | 'secondary' | 'accent' | 'neutral'> = ['primary', 'secondary', 'accent', 'neutral'];
+const avatarVariant = avatarVariants[author.length % avatarVariants.length] ?? 'primary';
+
+const classes = [
+  'card',
+  'bg-base-100 border border-base-200',
+  'rounded-xl p-6',
+  className,
+].filter(Boolean).join(' ');
+---
+
+<figure class={classes}>
+  <blockquote class="mb-4">
+    <p class="text-base-content/80 leading-relaxed italic">
+      "{quote}"
+    </p>
+  </blockquote>
+  
+  <figcaption class="flex items-center gap-3">
+    <Avatar initials={initials} size="sm" variant={avatarVariant} />
+    <div>
+      <cite class="not-italic font-semibold text-base-content">
+        {author}
+      </cite>
+      <p class="text-sm text-base-content/60">
+        {role}
+      </p>
+    </div>
+  </figcaption>
+</figure>

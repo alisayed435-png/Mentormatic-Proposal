@@ -1,0 +1,57 @@
+---
+/**
+ * Heading atom component
+ * Semantic heading with consistent styling
+ * 
+ * @component Heading
+ * @example
+ * ```astro
+ * <Heading level={1}>Page Title</Heading>
+ * <Heading level={2} gradient>Section Title</Heading>
+ * ```
+ */
+
+export interface Props {
+  /** Heading level (h1-h6) */
+  level: 1 | 2 | 3 | 4 | 5 | 6;
+  /** Apply gradient text effect */
+  gradient?: boolean;
+  /** Center text alignment */
+  centered?: boolean;
+  /** Additional CSS classes */
+  class?: string;
+  /** ID for anchor linking */
+  id?: string;
+}
+
+const {
+  level,
+  gradient = false,
+  centered = false,
+  class: className = '',
+  id,
+} = Astro.props;
+
+const Tag = `h${level}` as keyof HTMLElementTagNameMap;
+
+const sizeClasses: Record<number, string> = {
+  1: 'text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight',
+  2: 'text-3xl sm:text-4xl font-bold tracking-tight',
+  3: 'text-2xl sm:text-3xl font-semibold',
+  4: 'text-xl sm:text-2xl font-semibold',
+  5: 'text-lg sm:text-xl font-medium',
+  6: 'text-base font-medium',
+};
+
+const classes = [
+  sizeClasses[level],
+  gradient ? 'gradient-text' : '',
+  centered ? 'text-center' : '',
+  'text-balance',
+  className,
+].filter(Boolean).join(' ');
+---
+
+<Tag class={classes} id={id}>
+  <slot />
+</Tag>

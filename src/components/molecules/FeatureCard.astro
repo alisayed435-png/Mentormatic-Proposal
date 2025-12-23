@@ -1,0 +1,59 @@
+---
+/**
+ * FeatureCard molecule component
+ * Display a feature with icon, title, and description
+ * 
+ * @component FeatureCard
+ * @example
+ * ```astro
+ * <FeatureCard
+ *   icon="lightning"
+ *   title="AI Matching"
+ *   description="Our AI matches you with mentors based on your needs"
+ * />
+ * ```
+ */
+
+import Icon from '../atoms/Icon.astro';
+import type { Props as IconProps } from '../atoms/Icon.astro';
+
+export interface Props {
+  /** Icon to display */
+  icon: IconProps['name'];
+  /** Feature title */
+  title: string;
+  /** Feature description */
+  description: string;
+  /** Additional CSS classes */
+  class?: string;
+}
+
+const {
+  icon,
+  title,
+  description,
+  class: className = '',
+} = Astro.props;
+
+const classes = [
+  'group',
+  'p-6 rounded-xl',
+  'bg-base-100 border border-base-200',
+  'card-hover',
+  className,
+].filter(Boolean).join(' ');
+---
+
+<div class={classes}>
+  <div class="mb-4 inline-flex items-center justify-center w-12 h-12 rounded-lg bg-primary/10 text-primary">
+    <Icon name={icon} size="lg" />
+  </div>
+  
+  <h3 class="text-lg font-semibold mb-2 text-base-content">
+    {title}
+  </h3>
+  
+  <p class="text-base-content/70 leading-relaxed">
+    {description}
+  </p>
+</div>

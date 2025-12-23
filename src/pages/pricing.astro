@@ -1,0 +1,216 @@
+---
+/**
+ * Pricing page - Pricing tiers and FAQ
+ * 
+ * @page /pricing
+ */
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PricingCard from '../components/molecules/PricingCard.astro';
+import Heading from '../components/atoms/Heading.astro';
+import { isEnabled } from '../lib/flags';
+import { getBreadcrumbSchema, SITE } from '../lib/seo';
+
+const showPricingToggle = isEnabled('PRICING_TOGGLE');
+
+const plans = [
+  {
+    name: 'Starter',
+    description: 'Perfect for founders just getting started',
+    price: 99,
+    yearlyPrice: 79,
+    features: [
+      '2 mentor sessions per month',
+      'AI-powered matching',
+      'Session notes & recordings',
+      'Email support',
+      'Community access',
+    ],
+    featured: false,
+    ctaText: 'Start Free Trial',
+  },
+  {
+    name: 'Pro',
+    description: 'For founders ready to accelerate growth',
+    price: 199,
+    yearlyPrice: 159,
+    features: [
+      '5 mentor sessions per month',
+      'Priority AI matching',
+      'Session notes & recordings',
+      'Priority support',
+      'Community access',
+      'Mentor introductions',
+      'Investor network access',
+    ],
+    featured: true,
+    ctaText: 'Start Free Trial',
+  },
+  {
+    name: 'Team',
+    description: 'For growing teams with multiple founders',
+    price: 399,
+    yearlyPrice: 319,
+    features: [
+      'Unlimited mentor sessions',
+      'Premium AI matching',
+      'Session notes & recordings',
+      'Dedicated success manager',
+      'Private community channel',
+      'Custom mentor network',
+      'Board member matching',
+      'Team analytics',
+    ],
+    featured: false,
+    ctaText: 'Contact Sales',
+  },
+];
+
+const faqs = [
+  {
+    question: 'How does the AI matching work?',
+    answer: 'Our AI analyzes your startup profile, industry, stage, and specific challenges to match you with mentors who have relevant experience. The algorithm considers factors like mentor availability, expertise overlap, and past session ratings to ensure high-quality matches.',
+  },
+  {
+    question: 'Can I switch plans at any time?',
+    answer: 'Yes! You can upgrade or downgrade your plan at any time. When upgrading, you\'ll get immediate access to additional features. When downgrading, the change takes effect at the start of your next billing cycle.',
+  },
+  {
+    question: 'What if I\'m not satisfied with my mentor match?',
+    answer: 'We offer a satisfaction guarantee. If you\'re not happy with a mentor match, we\'ll provide an alternative match at no additional cost. Our goal is to ensure every session provides value.',
+  },
+  {
+    question: 'How long are mentor sessions?',
+    answer: 'Standard sessions are 45 minutes. Pro and Team plans also include access to extended 90-minute deep-dive sessions for complex topics or milestone planning.',
+  },
+  {
+    question: 'Do unused sessions roll over?',
+    answer: 'Sessions don\'t roll over to the next month on the Starter and Pro plans. However, Team plan sessions can be banked for up to 3 months, giving you flexibility for busy periods.',
+  },
+  {
+    question: 'Is there a free trial?',
+    answer: 'Yes! All plans come with a 14-day free trial. You\'ll get full access to features and can book your first mentor session during the trial. No credit card required to start.',
+  },
+];
+
+const breadcrumbSchema = getBreadcrumbSchema([
+  { name: 'Home', url: SITE.url },
+  { name: 'Pricing', url: `${SITE.url}/pricing` },
+]);
+---
+
+<BaseLayout
+  title="Pricing"
+  description="Simple, transparent pricing for founders at every stage. Choose the plan that fits your needs and start connecting with world-class mentors."
+  jsonLd={breadcrumbSchema}
+>
+  <main id="main-content" class="section-padding">
+    <div class="container-max">
+      <!-- Header -->
+      <div class="text-center mb-12">
+        <Heading level={1} centered>
+          Simple, Transparent Pricing
+        </Heading>
+        <p class="mt-4 text-lg text-base-content/70 max-w-2xl mx-auto">
+          Choose the plan that fits your needs. All plans include a 14-day free trial.
+        </p>
+
+        {showPricingToggle && (
+          <div 
+            x-data="{ yearly: false }"
+            class="mt-8 inline-flex items-center gap-3 p-1 bg-base-200 rounded-lg"
+          >
+            <button
+              type="button"
+              class="px-4 py-2 text-sm font-medium rounded-md transition-colors"
+              :class="yearly ? 'text-base-content/60' : 'bg-base-100 text-base-content shadow-sm'"
+              x-on:click="yearly = false"
+            >
+              Monthly
+            </button>
+            <button
+              type="button"
+              class="px-4 py-2 text-sm font-medium rounded-md transition-colors"
+              :class="yearly ? 'bg-base-100 text-base-content shadow-sm' : 'text-base-content/60'"
+              x-on:click="yearly = true"
+            >
+              Yearly
+              <span class="ml-1 text-xs text-success">Save 20%</span>
+            </button>
+          </div>
+        )}
+      </div>
+
+      <!-- Pricing Cards -->
+      <div 
+        class="grid gap-6 lg:gap-4 lg:grid-cols-3 max-w-6xl mx-auto mb-24 items-stretch pt-8"
+        x-data="{ yearly: false }"
+      >
+        {plans.map((plan) => (
+          <div class="flex">
+            <PricingCard
+              name={plan.name}
+              description={plan.description}
+              price={plan.price}
+              yearlyPrice={plan.yearlyPrice}
+              features={plan.features}
+              featured={plan.featured}
+              ctaText={plan.ctaText}
+            />
+          </div>
+        ))}
+      </div>
+
+      <!-- FAQ Section -->
+      <section id="faq" class="max-w-3xl mx-auto">
+        <Heading level={2} centered class="mb-12">
+          Frequently Asked Questions
+        </Heading>
+
+        <div class="space-y-4">
+          {faqs.map((faq, index) => (
+            <details 
+              class="group bg-base-100 border border-base-200 rounded-xl overflow-hidden"
+            >
+              <summary class="flex items-center justify-between cursor-pointer p-6 text-left font-semibold text-base-content hover:bg-base-200/50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset">
+                <span>{faq.question}</span>
+                <svg 
+                  class="w-5 h-5 text-base-content/40 transition-transform group-open:rotate-180" 
+                  fill="none" 
+                  stroke="currentColor" 
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
+              </summary>
+              <div class="px-6 pb-6 text-base-content/70">
+                {faq.answer}
+              </div>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="mt-24 text-center">
+        <div class="p-8 lg:p-12 bg-gradient-to-br from-primary/10 via-base-100 to-secondary/10 rounded-2xl">
+          <Heading level={2} centered>
+            Still Have Questions?
+          </Heading>
+          <p class="mt-4 text-base-content/70 max-w-xl mx-auto mb-6">
+            Our team is here to help. Schedule a call with us to discuss your needs and find the perfect plan.
+          </p>
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a href="/contact" class="btn btn-primary">
+              Contact Sales
+            </a>
+            <a href="/mentors" class="btn btn-outline">
+              Browse Mentors
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</BaseLayout>

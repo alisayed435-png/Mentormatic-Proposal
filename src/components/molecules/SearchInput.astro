@@ -1,0 +1,63 @@
+---
+/**
+ * SearchInput molecule component
+ * Accessible search input with icon
+ * 
+ * @component SearchInput
+ * @example
+ * ```astro
+ * <SearchInput
+ *   placeholder="Search mentors..."
+ *   xModel="searchQuery"
+ * />
+ * ```
+ */
+
+import Icon from '../atoms/Icon.astro';
+
+export interface Props {
+  /** Placeholder text */
+  placeholder?: string;
+  /** Input name */
+  name?: string;
+  /** Alpine.js x-model binding */
+  xModel?: string;
+  /** Accessible label */
+  label?: string;
+  /** Additional CSS classes */
+  class?: string;
+}
+
+const {
+  placeholder = 'Search...',
+  name = 'search',
+  xModel,
+  label = 'Search',
+  class: className = '',
+} = Astro.props;
+
+const inputId = `search-${name}`;
+
+const classes = [
+  'relative w-full',
+  className,
+].filter(Boolean).join(' ');
+---
+
+<div class={classes}>
+  <label for={inputId} class="sr-only">{label}</label>
+  
+  <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+    <Icon name="search" size="sm" class="text-base-content/40" />
+  </div>
+  
+  <input
+    type="search"
+    id={inputId}
+    name={name}
+    placeholder={placeholder}
+    class="input input-bordered w-full pl-10 focus-ring"
+    autocomplete="off"
+    {...(xModel && { 'x-model.debounce.300ms': xModel })}
+  />
+</div>

@@ -1,0 +1,114 @@
+---
+/**
+ * MentorCard molecule component
+ * Display mentor information in a card format
+ * 
+ * @component MentorCard
+ * @example
+ * ```astro
+ * <MentorCard mentor={mentorData} showModal={true} />
+ * ```
+ */
+
+import Avatar from '../atoms/Avatar.astro';
+import Badge from '../atoms/Badge.astro';
+import Button from '../atoms/Button.astro';
+import { getInitials, getAvailabilityBadgeClass, type Mentor } from '../../lib/mentors';
+
+export interface Props {
+  /** Mentor data object */
+  mentor: Mentor;
+  /** Enable modal on click (requires feature flag) */
+  showModal?: boolean;
+  /** Additional CSS classes */
+  class?: string;
+}
+
+const {
+  mentor,
+  showModal = false,
+  class: className = '',
+} = Astro.props;
+
+const initials = getInitials(mentor.name);
+const badgeVariant = mentor.availability === 'Available' 
+  ? 'success' 
+  : mentor.availability === 'Limited' 
+    ? 'warning' 
+    : 'error';
+
+const classes = [
+  'card',
+  'bg-base-100 border border-base-200',
+  'rounded-xl p-6',
+  'card-hover',
+  className,
+].filter(Boolean).join(' ');
+
+const avatarVariants: Array<'primary' | 'secondary' | 'accent' | 'neutral'> = ['primary', 'secondary', 'accent', 'neutral'];
+const avatarVariant = avatarVariants[mentor.name.length % avatarVariants.length] ?? 'primary';
+---
+
+<article class={classes}>
+  <div class="flex items-start gap-4">
+    <Avatar initials={initials} size="lg" variant={avatarVariant} />
+    
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center justify-between gap-2 mb-1">
+        <h3 class="font-semibold text-lg text-base-content truncate">
+          {mentor.name}
+        </h3>
+        <Badge variant={badgeVariant} size="sm">
+          {mentor.availability}
+        </Badge>
+      </div>
+      
+      <p class="text-sm text-base-content/70 mb-2">
+        {mentor.role} · {mentor.company}
+      </p>
+      
+      <p class="text-sm text-base-content/60 line-clamp-2 mb-3">
+        {mentor.bio}
+      </p>
+      
+      <div class="flex flex-wrap gap-1.5 mb-4">
+        {mentor.expertise.slice(0, 3).map((skill) => (
+          <span class="badge badge-outline badge-sm">{skill}</span>
+        ))}
+        {mentor.expertise.length > 3 && (
+          <span class="badge badge-ghost badge-sm">+{mentor.expertise.length - 3}</span>
+        )}
+      </div>
+      
+      <div class="flex items-center gap-2 text-xs text-base-content/50 mb-4">
+        <span>{mentor.yearsExperience} years experience</span>
+        <span>·</span>
+        <span>{mentor.industries.slice(0, 2).join(', ')}</span>
+      </div>
+    </div>
+  </div>
+  
+  {showModal ? (
+    <button
+      type="button"
+      class="btn btn-primary btn-sm w-full focus-ring"
+      x-on:click={`$store.modal.show('${mentor.id}')`}
+      aria-haspopup="dialog"
+    >
+      View Profile
+    </button>
+  ) : (
+    <Button variant="primary" size="sm" fullWidth>
+      View Profile
+    </Button>
+  )}
+</article>
+
+<style>
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+</style>

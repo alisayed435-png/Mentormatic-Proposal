@@ -1,0 +1,206 @@
+---
+/**
+ * MentorModal organism component
+ * Accessible modal for mentor details (behind feature flag)
+ * 
+ * @component MentorModal
+ * @example
+ * ```astro
+ * <MentorModal mentors={mentorData} />
+ * ```
+ */
+
+import Avatar from '../atoms/Avatar.astro';
+import Badge from '../atoms/Badge.astro';
+import Button from '../atoms/Button.astro';
+import Icon from '../atoms/Icon.astro';
+import { getInitials, type Mentor } from '../../lib/mentors';
+
+export interface Props {
+  /** Full mentor dataset for lookup */
+  mentors: Mentor[];
+}
+
+const { mentors } = Astro.props;
+
+// Serialize mentors for Alpine.js
+const mentorsJson = JSON.stringify(mentors);
+---
+
+<div
+  x-data={`{
+    mentors: ${mentorsJson},
+    get currentMentor() {
+      return this.mentors.find(m => m.id === $store.modal.mentorId) || null;
+    },
+    getInitials(name) {
+      const parts = name.trim().split(/\\s+/);
+      if (parts.length === 1) return parts[0].charAt(0).toUpperCase();
+      return parts[0].charAt(0).toUpperCase() + parts[parts.length - 1].charAt(0).toUpperCase();
+    },
+    getAvatarVariant(name) {
+      const variants = ['primary', 'secondary', 'accent', 'neutral'];
+      return variants[name.length % variants.length];
+    },
+    getBadgeClass(availability) {
+      if (availability === 'Available') return 'badge-success';
+      if (availability === 'Limited') return 'badge-warning';
+      return 'badge-error';
+    },
+    trapFocus(e) {
+      const focusableElements = this.$refs.modal.querySelectorAll(
+        'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+      );
+      const first = focusableElements[0];
+      const last = focusableElements[focusableElements.length - 1];
+      
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  }`}
+  x-show="$store.modal.open"
+  x-cloak
+  class="fixed inset-0 z-50 overflow-y-auto"
+  x-on:keydown.escape.window="$store.modal.close()"
+  x-on:keydown.tab="trapFocus($event)"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="modal-title"
+>
+  <!-- Backdrop -->
+  <div 
+    class="fixed inset-0 bg-black/50 transition-opacity"
+    x-show="$store.modal.open"
+    x-transition:enter="ease-out duration-200"
+    x-transition:enter-start="opacity-0"
+    x-transition:enter-end="opacity-100"
+    x-transition:leave="ease-in duration-150"
+    x-transition:leave-start="opacity-100"
+    x-transition:leave-end="opacity-0"
+    x-on:click="$store.modal.close()"
+    aria-hidden="true"
+  ></div>
+
+  <!-- Modal -->
+  <div class="flex min-h-screen items-center justify-center p-4">
+    <div
+      x-ref="modal"
+      class="relative w-full max-w-lg rounded-2xl bg-base-100 p-6 shadow-xl"
+      x-show="$store.modal.open && currentMentor"
+      x-transition:enter="ease-out duration-200"
+      x-transition:enter-start="opacity-0 scale-95"
+      x-transition:enter-end="opacity-100 scale-100"
+      x-transition:leave="ease-in duration-150"
+      x-transition:leave-start="opacity-100 scale-100"
+      x-transition:leave-end="opacity-0 scale-95"
+      x-on:click.stop
+    >
+      <!-- Close button -->
+      <button
+        type="button"
+        class="btn btn-ghost btn-sm btn-square absolute right-4 top-4"
+        x-on:click="$store.modal.close()"
+        aria-label="Close modal"
+      >
+        <Icon name="close" size="sm" />
+      </button>
+
+      <!-- Content -->
+      <template x-if="currentMentor">
+        <div>
+          <!-- Header -->
+          <div class="flex items-start gap-4 mb-6">
+            <div 
+              class="flex-shrink-0 w-16 h-16 rounded-full flex items-center justify-center text-xl font-semibold"
+              :class="{
+                'bg-primary text-primary-content': getAvatarVariant(currentMentor.name) === 'primary',
+                'bg-secondary text-secondary-content': getAvatarVariant(currentMentor.name) === 'secondary',
+                'bg-accent text-accent-content': getAvatarVariant(currentMentor.name) === 'accent',
+                'bg-neutral text-neutral-content': getAvatarVariant(currentMentor.name) === 'neutral'
+              }"
+              x-text="getInitials(currentMentor.name)"
+              aria-hidden="true"
+            ></div>
+            
+            <div class="flex-1 min-w-0">
+              <h2 id="modal-title" class="text-xl font-bold text-base-content" x-text="currentMentor.name"></h2>
+              <p class="text-base-content/70" x-text="`${currentMentor.role} · ${currentMentor.company}`"></p>
+              <div class="mt-2">
+                <span 
+                  class="badge" 
+                  :class="getBadgeClass(currentMentor.availability)"
+                  x-text="currentMentor.availability"
+                ></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bio -->
+          <div class="mb-6">
+            <h3 class="font-semibold text-base-content mb-2">About</h3>
+            <p class="text-base-content/70" x-text="currentMentor.bio"></p>
+          </div>
+
+          <!-- Expertise -->
+          <div class="mb-6">
+            <h3 class="font-semibold text-base-content mb-2">Expertise</h3>
+            <div class="flex flex-wrap gap-2">
+              <template x-for="skill in currentMentor.expertise" :key="skill">
+                <span class="badge badge-outline" x-text="skill"></span>
+              </template>
+            </div>
+          </div>
+
+          <!-- Industries -->
+          <div class="mb-6">
+            <h3 class="font-semibold text-base-content mb-2">Industries</h3>
+            <div class="flex flex-wrap gap-2">
+              <template x-for="industry in currentMentor.industries" :key="industry">
+                <span class="badge badge-primary badge-outline" x-text="industry"></span>
+              </template>
+            </div>
+          </div>
+
+          <!-- Stages -->
+          <div class="mb-6">
+            <h3 class="font-semibold text-base-content mb-2">Startup Stages</h3>
+            <div class="flex flex-wrap gap-2">
+              <template x-for="stage in currentMentor.stages" :key="stage">
+                <span class="badge badge-secondary badge-outline" x-text="stage"></span>
+              </template>
+            </div>
+          </div>
+
+          <!-- Experience -->
+          <div class="mb-8 flex items-center gap-4 text-sm text-base-content/60">
+            <div class="flex items-center gap-1">
+              <Icon name="clock" size="sm" />
+              <span x-text="`${currentMentor.yearsExperience} years experience`"></span>
+            </div>
+          </div>
+
+          <!-- Actions -->
+          <div class="flex gap-3">
+            <Button variant="primary" fullWidth>
+              Request Session
+            </Button>
+            <Button variant="outline" x-on:click="$store.modal.close()">
+              Close
+            </Button>
+          </div>
+        </div>
+      </template>
+    </div>
+  </div>
+</div>
+
+<style>
+  [x-cloak] {
+    display: none !important;
+  }
+</style>

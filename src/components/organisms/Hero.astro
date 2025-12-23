@@ -1,0 +1,103 @@
+---
+/**
+ * Hero organism component
+ * Landing page hero section with headline and CTAs
+ * 
+ * @component Hero
+ * @example
+ * ```astro
+ * <Hero
+ *   headline="Building the Interface for Innovation"
+ *   subheadline="Connect with vetted mentors who understand your journey"
+ * />
+ * ```
+ */
+
+import Button from '../atoms/Button.astro';
+import Icon from '../atoms/Icon.astro';
+
+export interface Props {
+  /** Main headline text */
+  headline: string;
+  /** Supporting subheadline */
+  subheadline: string;
+  /** Primary CTA text */
+  primaryCta?: string;
+  /** Primary CTA href */
+  primaryHref?: string;
+  /** Secondary CTA text */
+  secondaryCta?: string;
+  /** Secondary CTA href */
+  secondaryHref?: string;
+}
+
+const {
+  headline,
+  subheadline,
+  primaryCta = 'Join Waitlist',
+  primaryHref = '#waitlist',
+  secondaryCta = 'Browse Mentors',
+  secondaryHref = '/mentors',
+} = Astro.props;
+---
+
+<section class="relative overflow-hidden">
+  <!-- Background gradient -->
+  <div class="absolute inset-0 -z-10">
+    <div class="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-secondary/5"></div>
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[600px] bg-primary/10 rounded-full blur-3xl"></div>
+  </div>
+
+  <div class="container-max section-padding">
+    <div class="max-w-4xl mx-auto text-center">
+      <!-- Badge -->
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-sm font-medium mb-6">
+        <Icon name="lightning" size="sm" />
+        <span>AI-Powered Matching</span>
+      </div>
+
+      <!-- Headline -->
+      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-base-content mb-6 text-balance">
+        {headline}
+      </h1>
+
+      <!-- Subheadline -->
+      <p class="text-lg sm:text-xl text-base-content/70 max-w-2xl mx-auto mb-8 text-balance">
+        {subheadline}
+      </p>
+
+      <!-- CTAs -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <Button href={primaryHref} variant="primary" size="lg">
+          {primaryCta}
+          <Icon name="arrow-right" size="sm" class="ml-2" />
+        </Button>
+        <Button href={secondaryHref} variant="outline" size="lg">
+          {secondaryCta}
+        </Button>
+      </div>
+
+      <!-- Stats -->
+      <div class="mt-16 pt-8 border-t border-base-200">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+          <div>
+            <div class="text-3xl font-bold text-primary">500+</div>
+            <div class="text-sm text-base-content/60">Vetted Mentors</div>
+          </div>
+          <div>
+            <div class="text-3xl font-bold text-primary">2,000+</div>
+            <div class="text-sm text-base-content/60">Founders Matched</div>
+          </div>
+          <div>
+            <div class="text-3xl font-bold text-primary">95%</div>
+            <div class="text-sm text-base-content/60">Match Satisfaction</div>
+          </div>
+          <div>
+            <div class="text-3xl font-bold text-primary">15min</div>
+            <div class="text-sm text-base-content/60">Average Match Time</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

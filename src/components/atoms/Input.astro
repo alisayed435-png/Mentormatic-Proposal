@@ -1,0 +1,104 @@
+---
+/**
+ * Input atom component
+ * Accessible form input with label and error handling
+ * 
+ * @component Input
+ * @example
+ * ```astro
+ * <Input
+ *   label="Email"
+ *   type="email"
+ *   name="email"
+ *   required
+ *   error="Please enter a valid email"
+ * />
+ * ```
+ */
+
+export interface Props {
+  /** Input label text */
+  label: string;
+  /** Input name attribute */
+  name: string;
+  /** Input type */
+  type?: 'text' | 'email' | 'tel' | 'url' | 'password' | 'search';
+  /** Placeholder text */
+  placeholder?: string;
+  /** Required field */
+  required?: boolean;
+  /** Disabled state */
+  disabled?: boolean;
+  /** Error message */
+  error?: string;
+  /** Help text displayed below input */
+  helpText?: string;
+  /** Alpine.js x-model binding */
+  xModel?: string;
+  /** Additional input attributes */
+  autocomplete?: string;
+  /** Additional CSS classes for input */
+  class?: string;
+}
+
+const {
+  label,
+  name,
+  type = 'text',
+  placeholder = '',
+  required = false,
+  disabled = false,
+  error = '',
+  helpText = '',
+  xModel,
+  autocomplete,
+  class: className = '',
+} = Astro.props;
+
+const inputId = `input-${name}`;
+const errorId = `${inputId}-error`;
+const helpId = `${inputId}-help`;
+
+const inputClasses = [
+  'input',
+  'input-bordered',
+  'w-full',
+  error ? 'input-error' : '',
+  className,
+].filter(Boolean).join(' ');
+---
+
+<div class="form-control w-full">
+  <label class="label" for={inputId}>
+    <span class="label-text font-medium">
+      {label}
+      {required && <span class="text-error ml-1" aria-hidden="true">*</span>}
+    </span>
+  </label>
+  
+  <input
+    type={type}
+    id={inputId}
+    name={name}
+    placeholder={placeholder}
+    required={required}
+    disabled={disabled}
+    autocomplete={autocomplete}
+    class={inputClasses}
+    aria-invalid={error ? 'true' : undefined}
+    aria-describedby={error ? errorId : helpText ? helpId : undefined}
+    {...(xModel && { 'x-model': xModel })}
+  />
+  
+  {error && (
+    <div id={errorId} class="label" role="alert">
+      <span class="label-text-alt text-error">{error}</span>
+    </div>
+  )}
+  
+  {helpText && !error && (
+    <div id={helpId} class="label">
+      <span class="label-text-alt text-base-content/60">{helpText}</span>
+    </div>
+  )}
+</div>

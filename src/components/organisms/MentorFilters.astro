@@ -1,0 +1,128 @@
+---
+/**
+ * MentorFilters organism component
+ * Search and filter controls for mentor directory
+ * 
+ * @component MentorFilters
+ * @example
+ * ```astro
+ * <MentorFilters industries={['SaaS', 'Healthcare']} stages={['Seed', 'Series A']} />
+ * ```
+ */
+
+import SearchInput from '../molecules/SearchInput.astro';
+import Icon from '../atoms/Icon.astro';
+import type { Industry, StartupStage, Availability } from '../../lib/mentors';
+
+export interface Props {
+  /** Available industry options */
+  industries: Industry[];
+  /** Available stage options */
+  stages: StartupStage[];
+  /** Available availability options */
+  availabilities?: Availability[];
+}
+
+const {
+  industries,
+  stages,
+  availabilities = ['Available', 'Limited', 'Waitlist'],
+} = Astro.props;
+---
+
+<div class="bg-base-100 border border-base-200 rounded-xl p-4 sm:p-6 mb-8">
+  <div class="flex flex-col lg:flex-row gap-4">
+    <!-- Search -->
+    <div class="flex-1">
+      <SearchInput
+        placeholder="Search by name, role, or expertise..."
+        name="mentor-search"
+        xModel="filters.search"
+        label="Search mentors"
+      />
+    </div>
+
+    <!-- Filters -->
+    <div class="flex flex-col sm:flex-row gap-3">
+      <!-- Industry Filter -->
+      <div class="form-control w-full sm:w-48">
+        <label for="filter-industry" class="sr-only">Filter by industry</label>
+        <select
+          id="filter-industry"
+          class="select select-bordered w-full"
+          x-model="filters.industry"
+        >
+          <option value="">All Industries</option>
+          {industries.map((industry) => (
+            <option value={industry}>{industry}</option>
+          ))}
+        </select>
+      </div>
+
+      <!-- Stage Filter -->
+      <div class="form-control w-full sm:w-48">
+        <label for="filter-stage" class="sr-only">Filter by startup stage</label>
+        <select
+          id="filter-stage"
+          class="select select-bordered w-full"
+          x-model="filters.stage"
+        >
+          <option value="">All Stages</option>
+          {stages.map((stage) => (
+            <option value={stage}>{stage}</option>
+          ))}
+        </select>
+      </div>
+
+      <!-- Availability Filter -->
+      <div class="form-control w-full sm:w-40">
+        <label for="filter-availability" class="sr-only">Filter by availability</label>
+        <select
+          id="filter-availability"
+          class="select select-bordered w-full"
+          x-model="filters.availability"
+        >
+          <option value="">All Availability</option>
+          {availabilities.map((availability) => (
+            <option value={availability}>{availability}</option>
+          ))}
+        </select>
+      </div>
+
+      <!-- Clear Filters -->
+      <button
+        type="button"
+        class="btn btn-ghost btn-square"
+        x-on:click="filters = { search: '', industry: '', stage: '', availability: '' }"
+        x-show="filters.search || filters.industry || filters.stage || filters.availability"
+        x-cloak
+        aria-label="Clear all filters"
+      >
+        <Icon name="close" size="sm" />
+      </button>
+    </div>
+  </div>
+
+  <!-- Active Filters Count -->
+  <div class="mt-4 flex items-center justify-between text-sm text-base-content/60">
+    <p>
+      Showing <span class="font-medium text-base-content" x-text="filteredMentors.length"></span> 
+      of <span x-text="mentors.length"></span> mentors
+    </p>
+    <div x-show="filters.search || filters.industry || filters.stage || filters.availability" x-cloak>
+      <button
+        type="button"
+        class="link link-primary text-sm"
+        x-on:click="filters = { search: '', industry: '', stage: '', availability: '' }"
+      >
+        Clear all filters
+      </button>
+    </div>
+  </div>
+</div>
+
+<style>
+  [x-cloak] {
+    display: none !important;
+  }
+</style>

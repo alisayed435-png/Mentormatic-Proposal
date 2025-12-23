@@ -1,0 +1,350 @@
+---
+/**
+ * About page - Mission, values, and team
+ * 
+ * @page /about
+ */
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Heading from '../components/atoms/Heading.astro';
+import Avatar from '../components/atoms/Avatar.astro';
+import Icon from '../components/atoms/Icon.astro';
+import { getInitials } from '../lib/mentors';
+import { getAllFlags, isDev } from '../lib/flags';
+import { getBreadcrumbSchema, SITE } from '../lib/seo';
+
+const values = [
+  {
+    icon: 'users' as const,
+    title: 'Founder First',
+    description: 'Every decision we make starts with one question: does this help founders succeed?',
+  },
+  {
+    icon: 'shield' as const,
+    title: 'Quality Over Quantity',
+    description: 'We\'d rather have 100 amazing mentors than 1,000 mediocre ones. Quality is non-negotiable.',
+  },
+  {
+    icon: 'lightning' as const,
+    title: 'Speed Matters',
+    description: 'Startups move fast. We match founders with mentors in hours, not weeks.',
+  },
+  {
+    icon: 'star' as const,
+    title: 'Continuous Improvement',
+    description: 'We\'re always learning and iterating. Your feedback shapes our product.',
+  },
+];
+
+const team = [
+  {
+    name: 'Alex Chen',
+    role: 'CEO & Co-founder',
+    bio: 'Former founder (YC W19), scaled to $10M ARR. Stanford CS.',
+  },
+  {
+    name: 'Sarah Johnson',
+    role: 'CTO & Co-founder',
+    bio: 'Ex-Google engineering lead. Built ML systems at scale.',
+  },
+  {
+    name: 'Marcus Williams',
+    role: 'VP of Mentor Success',
+    bio: '10 years in executive coaching. Harvard MBA.',
+  },
+  {
+    name: 'Priya Patel',
+    role: 'Head of Product',
+    bio: 'Former PM at Stripe. Passionate about founder tools.',
+  },
+];
+
+const stats = [
+  { value: '500+', label: 'Vetted Mentors' },
+  { value: '2,000+', label: 'Founders Matched' },
+  { value: '95%', label: 'Satisfaction Rate' },
+  { value: '50+', label: 'Countries' },
+];
+
+const showDev = isDev();
+const flags = getAllFlags();
+
+const breadcrumbSchema = getBreadcrumbSchema([
+  { name: 'Home', url: SITE.url },
+  { name: 'About', url: `${SITE.url}/about` },
+]);
+---
+
+<BaseLayout
+  title="About Us"
+  description="Learn about Mentormatic's mission to connect founders with world-class mentors. Meet our team and discover our values."
+  jsonLd={breadcrumbSchema}
+>
+  <main id="main-content">
+    <!-- Hero -->
+    <section class="section-padding">
+      <div class="container-max">
+        <div class="max-w-3xl mx-auto text-center">
+          <Heading level={1} centered>
+            Building the Future of Mentorship
+          </Heading>
+          <p class="mt-6 text-lg text-base-content/70 leading-relaxed">
+            We believe every founder deserves access to world-class mentorship. Our mission is to 
+            democratize access to the guidance and connections that help startups succeed.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="py-12 bg-base-200/50 border-y border-base-200">
+      <div class="container-max px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+          {stats.map((stat) => (
+            <div class="text-center">
+              <div class="text-3xl lg:text-4xl font-bold text-primary">{stat.value}</div>
+              <div class="mt-1 text-sm text-base-content/60">{stat.label}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Mission -->
+    <section class="section-padding">
+      <div class="container-max">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+          <div>
+            <Heading level={2}>
+              Our Mission
+            </Heading>
+            <p class="mt-4 text-base-content/70 leading-relaxed">
+              Starting a company is hard. Really hard. And while there's no shortage of advice out there, 
+              finding the right mentor who truly understands your specific challenges can feel impossible.
+            </p>
+            <p class="mt-4 text-base-content/70 leading-relaxed">
+              We built Mentormatic to solve this problem. Using AI, we match founders with mentors 
+              who have been exactly where they are—facing the same industry challenges, at the same 
+              stage, with the same types of problems.
+            </p>
+            <p class="mt-4 text-base-content/70 leading-relaxed">
+              Our vision is a world where every founder, regardless of their network or background, 
+              has access to the mentorship they need to build something great.
+            </p>
+          </div>
+          <div class="bg-gradient-to-br from-primary/10 to-secondary/10 rounded-2xl p-8 lg:p-12">
+            <blockquote class="text-lg italic text-base-content/80">
+              "The best founders aren't the ones who know everything—they're the ones who know 
+              how to learn from others who've been there before."
+            </blockquote>
+            <div class="mt-4 flex items-center gap-3">
+              <Avatar initials="AC" size="sm" variant="primary" />
+              <div>
+                <div class="font-semibold">Alex Chen</div>
+                <div class="text-sm text-base-content/60">CEO & Co-founder</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Values -->
+    <section class="section-padding bg-base-200/30">
+      <div class="container-max">
+        <div class="text-center mb-12">
+          <Heading level={2} centered>
+            Our Values
+          </Heading>
+          <p class="mt-4 text-lg text-base-content/70 max-w-2xl mx-auto">
+            The principles that guide everything we do.
+          </p>
+        </div>
+
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {values.map((value) => (
+            <div class="bg-base-100 border border-base-200 rounded-xl p-6">
+              <div class="mb-4 inline-flex items-center justify-center w-12 h-12 rounded-lg bg-primary/10 text-primary">
+                <Icon name={value.icon} size="lg" />
+              </div>
+              <h3 class="font-semibold text-lg text-base-content mb-2">{value.title}</h3>
+              <p class="text-base-content/70 text-sm">{value.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Team -->
+    <section class="section-padding">
+      <div class="container-max">
+        <div class="text-center mb-12">
+          <Heading level={2} centered>
+            Meet the Team
+          </Heading>
+          <p class="mt-4 text-lg text-base-content/70 max-w-2xl mx-auto">
+            We're founders, operators, and mentors ourselves. We understand the journey.
+          </p>
+        </div>
+
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 max-w-5xl mx-auto">
+          {team.map((member, index) => {
+            const avatarVariants = ['primary', 'secondary', 'accent', 'neutral'] as const;
+            const variant = avatarVariants[index % avatarVariants.length] ?? 'primary';
+            return (
+              <div class="text-center">
+                <Avatar 
+                  initials={getInitials(member.name)} 
+                  size="xl" 
+                  variant={variant}
+                  class="mx-auto mb-4"
+                />
+                <h3 class="font-semibold text-base-content">{member.name}</h3>
+                <p class="text-sm text-primary mb-2">{member.role}</p>
+                <p class="text-sm text-base-content/60">{member.bio}</p>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+
+    <!-- Quality Bar -->
+    <section class="section-padding bg-gradient-to-br from-primary/5 to-secondary/5">
+      <div class="container-max">
+        <div class="text-center mb-12">
+          <Heading level={2} centered>
+            Our Quality Bar
+          </Heading>
+          <p class="mt-4 text-lg text-base-content/70 max-w-2xl mx-auto">
+            We hold ourselves to the highest standards in everything we build.
+          </p>
+        </div>
+
+        <div class="grid gap-6 md:grid-cols-2 max-w-4xl mx-auto">
+          <div class="bg-base-100 border border-base-200 rounded-xl p-6">
+            <h3 class="font-semibold text-lg text-base-content mb-4 flex items-center gap-2">
+              <Icon name="lightning" size="md" class="text-primary" />
+              Performance
+            </h3>
+            <p class="text-base-content/70 text-sm mb-4">
+              Our platform is built for speed. Pages load in under 1 second, and we target 
+              perfect Lighthouse scores across all metrics.
+            </p>
+            <div class="flex gap-4">
+              <div class="text-center">
+                <div class="text-2xl font-bold text-success">100</div>
+                <div class="text-xs text-base-content/50">Performance</div>
+              </div>
+              <div class="text-center">
+                <div class="text-2xl font-bold text-success">100</div>
+                <div class="text-xs text-base-content/50">Accessibility</div>
+              </div>
+              <div class="text-center">
+                <div class="text-2xl font-bold text-success">100</div>
+                <div class="text-xs text-base-content/50">Best Practices</div>
+              </div>
+              <div class="text-center">
+                <div class="text-2xl font-bold text-success">100</div>
+                <div class="text-xs text-base-content/50">SEO</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-base-100 border border-base-200 rounded-xl p-6">
+            <h3 class="font-semibold text-lg text-base-content mb-4 flex items-center gap-2">
+              <Icon name="shield" size="md" class="text-primary" />
+              Accessibility
+            </h3>
+            <p class="text-base-content/70 text-sm mb-4">
+              Mentormatic is built to be accessible to everyone. We follow WCAG 2.1 AA guidelines 
+              and test with screen readers and keyboard navigation.
+            </p>
+            <ul class="space-y-2 text-sm text-base-content/70">
+              <li class="flex items-center gap-2">
+                <Icon name="check" size="sm" class="text-success" />
+                Keyboard navigable
+              </li>
+              <li class="flex items-center gap-2">
+                <Icon name="check" size="sm" class="text-success" />
+                Screen reader friendly
+              </li>
+              <li class="flex items-center gap-2">
+                <Icon name="check" size="sm" class="text-success" />
+                AA color contrast
+              </li>
+              <li class="flex items-center gap-2">
+                <Icon name="check" size="sm" class="text-success" />
+                Reduced motion support
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* Labs Section - Dev Only */}
+    {showDev && (
+      <section class="section-padding border-t border-warning/20 bg-warning/5">
+        <div class="container-max">
+          <div class="max-w-2xl mx-auto">
+            <div class="flex items-center gap-2 mb-6">
+              <span class="badge badge-warning">Dev Only</span>
+              <Heading level={2}>
+                Feature Labs
+              </Heading>
+            </div>
+            <p class="text-base-content/70 mb-6">
+              These feature flags control experimental features. Set them in your <code class="text-sm bg-base-200 px-1 rounded">.env</code> file.
+            </p>
+            <div class="bg-base-100 border border-base-200 rounded-xl overflow-hidden">
+              <table class="table w-full">
+                <thead>
+                  <tr>
+                    <th>Flag</th>
+                    <th>Status</th>
+                    <th>Description</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {flags.map((flag) => (
+                    <tr>
+                      <td class="font-mono text-sm">{flag.name}</td>
+                      <td>
+                        <span class={`badge badge-sm ${flag.enabled ? 'badge-success' : 'badge-ghost'}`}>
+                          {flag.enabled ? 'Enabled' : 'Disabled'}
+                        </span>
+                      </td>
+                      <td class="text-sm text-base-content/70">{flag.description}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    )}
+
+    <!-- CTA -->
+    <section class="section-padding">
+      <div class="container-max text-center">
+        <Heading level={2} centered>
+          Join Our Mission
+        </Heading>
+        <p class="mt-4 text-lg text-base-content/70 max-w-2xl mx-auto mb-8">
+          Whether you're a founder looking for guidance or an expert wanting to give back, 
+          we'd love to have you in our community.
+        </p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="/mentors" class="btn btn-primary">
+            Browse Mentors
+          </a>
+          <a href="/contact" class="btn btn-outline">
+            Become a Mentor
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

@@ -1,0 +1,186 @@
+---
+/**
+ * Privacy Policy page
+ * 
+ * @page /legal/privacy
+ */
+
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Heading from '../../components/atoms/Heading.astro';
+import { getBreadcrumbSchema, SITE } from '../../lib/seo';
+
+const lastUpdated = 'December 1, 2024';
+
+const breadcrumbSchema = getBreadcrumbSchema([
+  { name: 'Home', url: SITE.url },
+  { name: 'Legal', url: `${SITE.url}/legal` },
+  { name: 'Privacy Policy', url: `${SITE.url}/legal/privacy` },
+]);
+---
+
+<BaseLayout
+  title="Privacy Policy"
+  description="Learn how Mentormatic collects, uses, and protects your personal information."
+  jsonLd={breadcrumbSchema}
+>
+  <main id="main-content" class="section-padding">
+    <div class="container-max">
+      <article class="prose prose-lg max-w-3xl mx-auto">
+        <Heading level={1}>Privacy Policy</Heading>
+        
+        <p class="text-base-content/60">
+          Last updated: {lastUpdated}
+        </p>
+
+        <p>
+          At Mentormatic ("we", "our", or "us"), we are committed to protecting your privacy. 
+          This Privacy Policy explains how we collect, use, disclose, and safeguard your 
+          information when you use our website and services.
+        </p>
+
+        <Heading level={2}>Information We Collect</Heading>
+
+        <Heading level={3}>Personal Information</Heading>
+        <p>
+          We may collect personal information that you voluntarily provide when you:
+        </p>
+        <ul>
+          <li>Register for an account</li>
+          <li>Complete your founder or mentor profile</li>
+          <li>Book mentorship sessions</li>
+          <li>Contact us through our forms</li>
+          <li>Subscribe to our newsletter</li>
+        </ul>
+
+        <p>This information may include:</p>
+        <ul>
+          <li>Name and email address</li>
+          <li>Company and role information</li>
+          <li>Professional background and expertise</li>
+          <li>Startup stage and industry</li>
+          <li>Communication preferences</li>
+        </ul>
+
+        <Heading level={3}>Automatically Collected Information</Heading>
+        <p>
+          When you access our platform, we may automatically collect certain information, including:
+        </p>
+        <ul>
+          <li>Device and browser type</li>
+          <li>IP address and location data</li>
+          <li>Pages visited and time spent</li>
+          <li>Referring website or source</li>
+        </ul>
+
+        <Heading level={2}>How We Use Your Information</Heading>
+        <p>We use the information we collect to:</p>
+        <ul>
+          <li>Provide and maintain our mentorship matching services</li>
+          <li>Match you with relevant mentors or founders</li>
+          <li>Process and manage session bookings</li>
+          <li>Send you updates about our services</li>
+          <li>Improve our AI matching algorithms</li>
+          <li>Respond to your inquiries and support requests</li>
+          <li>Comply with legal obligations</li>
+        </ul>
+
+        <Heading level={2}>Information Sharing</Heading>
+        <p>
+          We do not sell your personal information. We may share your information with:
+        </p>
+        <ul>
+          <li>
+            <strong>Mentors/Founders:</strong> When you request a connection, relevant profile 
+            information is shared to facilitate the mentorship relationship.
+          </li>
+          <li>
+            <strong>Service Providers:</strong> We may share information with third-party vendors 
+            who help us operate our platform (e.g., hosting, analytics).
+          </li>
+          <li>
+            <strong>Legal Requirements:</strong> We may disclose information if required by law 
+            or to protect our rights.
+          </li>
+        </ul>
+
+        <Heading level={2}>Data Security</Heading>
+        <p>
+          We implement appropriate technical and organizational security measures to protect 
+          your personal information. However, no method of transmission over the Internet is 
+          100% secure, and we cannot guarantee absolute security.
+        </p>
+
+        <Heading level={2}>Your Rights</Heading>
+        <p>Depending on your location, you may have the right to:</p>
+        <ul>
+          <li>Access the personal information we hold about you</li>
+          <li>Request correction of inaccurate information</li>
+          <li>Request deletion of your personal information</li>
+          <li>Object to or restrict certain processing</li>
+          <li>Data portability</li>
+          <li>Withdraw consent at any time</li>
+        </ul>
+
+        <Heading level={2}>Cookies</Heading>
+        <p>
+          We use essential cookies to ensure our website functions properly. We do not use 
+          third-party tracking cookies or advertising cookies. For more information, please 
+          see our Cookie Policy.
+        </p>
+
+        <Heading level={2}>Children's Privacy</Heading>
+        <p>
+          Our services are not intended for individuals under the age of 18. We do not 
+          knowingly collect personal information from children.
+        </p>
+
+        <Heading level={2}>Changes to This Policy</Heading>
+        <p>
+          We may update this Privacy Policy from time to time. We will notify you of any 
+          changes by posting the new policy on this page and updating the "Last updated" date.
+        </p>
+
+        <Heading level={2}>Contact Us</Heading>
+        <p>
+          If you have questions about this Privacy Policy, please contact us at:
+        </p>
+        <ul>
+          <li>Email: <a href="mailto:privacy@mentormatic.io">privacy@mentormatic.io</a></li>
+          <li>Address: 123 Startup Lane, San Francisco, CA 94105</li>
+        </ul>
+
+        <div class="mt-12 pt-8 border-t border-base-200">
+          <p class="text-sm text-base-content/60">
+            See also: <a href="/legal/terms" class="link link-primary">Terms of Service</a>
+          </p>
+        </div>
+      </article>
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  .prose h2 {
+    @apply text-2xl font-bold text-base-content mt-12 mb-4;
+  }
+  
+  .prose h3 {
+    @apply text-xl font-semibold text-base-content mt-8 mb-3;
+  }
+  
+  .prose p {
+    @apply text-base-content/80 mb-4;
+  }
+  
+  .prose ul {
+    @apply list-disc list-inside space-y-2 mb-4 text-base-content/80;
+  }
+  
+  .prose a {
+    @apply text-primary hover:underline;
+  }
+  
+  .prose strong {
+    @apply font-semibold text-base-content;
+  }
+</style>

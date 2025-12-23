@@ -1,0 +1,89 @@
+---
+/**
+ * Button atom component
+ * A versatile button with multiple variants and sizes
+ * 
+ * @component Button
+ * @example
+ * ```astro
+ * <Button variant="primary" size="lg">Click me</Button>
+ * <Button variant="outline" href="/about">Learn more</Button>
+ * ```
+ */
+
+export interface Props {
+  /** Button style variant */
+  variant?: 'primary' | 'secondary' | 'accent' | 'outline' | 'ghost' | 'link';
+  /** Button size */
+  size?: 'sm' | 'md' | 'lg';
+  /** If provided, renders as an anchor tag */
+  href?: string;
+  /** Button type (for form buttons) */
+  type?: 'button' | 'submit' | 'reset';
+  /** Disabled state */
+  disabled?: boolean;
+  /** Full width button */
+  fullWidth?: boolean;
+  /** Additional CSS classes */
+  class?: string;
+  /** Accessible label for icon-only buttons */
+  ariaLabel?: string;
+}
+
+const {
+  variant = 'primary',
+  size = 'md',
+  href,
+  type = 'button',
+  disabled = false,
+  fullWidth = false,
+  class: className = '',
+  ariaLabel,
+} = Astro.props;
+
+const variantClasses: Record<string, string> = {
+  primary: 'btn-primary',
+  secondary: 'btn-secondary',
+  accent: 'btn-accent',
+  outline: 'btn-outline',
+  ghost: 'btn-ghost',
+  link: 'btn-link',
+};
+
+const sizeClasses: Record<string, string> = {
+  sm: 'btn-sm',
+  md: '',
+  lg: 'btn-lg',
+};
+
+const baseClasses = [
+  'btn',
+  variantClasses[variant],
+  sizeClasses[size],
+  fullWidth ? 'w-full' : '',
+  'focus-ring',
+  className,
+].filter(Boolean).join(' ');
+
+const Element = href ? 'a' : 'button';
+---
+
+{href ? (
+  <a
+    href={href}
+    class={baseClasses}
+    aria-label={ariaLabel}
+  >
+    <slot />
+  </a>
+) : (
+  <button
+    type={type}
+    class={baseClasses}
+    disabled={disabled}
+    aria-label={ariaLabel}
+    aria-disabled={disabled}
+  >
+    <slot />
+  </button>
+)}

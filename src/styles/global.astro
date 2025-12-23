@@ -1,0 +1,90 @@
+---
+/**
+ * Base CSS imports for Tailwind and custom styles
+ * This file is imported in the main layout
+ */
+---
+
+<style is:global>
+  @tailwind base;
+  @tailwind components;
+  @tailwind utilities;
+
+  /* Custom base layer styles */
+  @layer base {
+    /* Smooth focus transitions */
+    *:focus-visible {
+      @apply outline-2 outline-offset-2 outline-primary transition-[outline] duration-150;
+    }
+
+    /* Better default scrollbar for dark mode */
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Respect reduced motion preferences */
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Skip to content link styles */
+    .skip-to-content {
+      @apply absolute left-4 top-4 z-50 -translate-y-16 rounded-md bg-primary px-4 py-2 text-primary-content transition-transform focus:translate-y-0;
+    }
+
+    /* Visually hidden but accessible */
+    .sr-only {
+      @apply absolute h-px w-px overflow-hidden whitespace-nowrap border-0 p-0;
+      clip: rect(0, 0, 0, 0);
+    }
+  }
+
+  @layer components {
+    /* Card hover effects */
+    .card-hover {
+      @apply transition-all duration-200;
+    }
+    
+    @media (prefers-reduced-motion: no-preference) {
+      .card-hover:hover {
+        @apply -translate-y-1 shadow-lg;
+      }
+    }
+
+    /* Focus ring for interactive elements */
+    .focus-ring {
+      @apply focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-base-100;
+    }
+
+    /* Gradient text utility */
+    .gradient-text {
+      @apply bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent;
+    }
+
+    /* Section padding utility */
+    .section-padding {
+      @apply px-4 py-16 sm:px-6 lg:px-8 lg:py-24;
+    }
+
+    /* Container max width utility */
+    .container-max {
+      @apply mx-auto max-w-7xl;
+    }
+  }
+
+  @layer utilities {
+    /* Text balance utility */
+    .text-balance {
+      text-wrap: balance;
+    }
+  }
+</style>

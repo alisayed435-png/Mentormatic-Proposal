@@ -1,0 +1,138 @@
+---
+/**
+ * Header organism component
+ * Main site navigation header with mobile menu
+ * 
+ * @component Header
+ * @example
+ * ```astro
+ * <Header currentPath={Astro.url.pathname} showThemeToggle={true} />
+ * ```
+ */
+
+import NavLink from '../molecules/NavLink.astro';
+import Icon from '../atoms/Icon.astro';
+import Button from '../atoms/Button.astro';
+
+export interface Props {
+  /** Current page path for active state */
+  currentPath: string;
+  /** Show theme toggle button (feature flag controlled) */
+  showThemeToggle?: boolean;
+}
+
+const {
+  currentPath,
+  showThemeToggle = false,
+} = Astro.props;
+
+const navLinks = [
+  { href: '/', label: 'Home' },
+  { href: '/mentors', label: 'Mentors' },
+  { href: '/pricing', label: 'Pricing' },
+  { href: '/about', label: 'About' },
+  { href: '/contact', label: 'Contact' },
+];
+---
+
+<header class="sticky top-0 z-40 w-full border-b border-base-200 bg-base-100/95 backdrop-blur supports-[backdrop-filter]:bg-base-100/80">
+  <div class="container-max">
+    <nav class="flex h-16 items-center justify-between px-4 sm:px-6 lg:px-8" aria-label="Main navigation">
+      <!-- Logo -->
+      <a href="/" class="flex items-center gap-2 focus-ring rounded-lg">
+        <svg class="w-8 h-8 text-primary" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="currentColor" fill-opacity="0.1"/>
+          <path d="M8 12h4v12H8V12zM14 8h4v16h-4V8zM20 14h4v10h-4V14z" fill="currentColor"/>
+        </svg>
+        <span class="font-bold text-xl text-base-content">Mentormatic</span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <div class="hidden md:flex md:items-center md:gap-1">
+        {navLinks.map((link) => (
+          <NavLink href={link.href} currentPath={currentPath}>
+            {link.label}
+          </NavLink>
+        ))}
+      </div>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2">
+        {showThemeToggle && (
+          <button
+            type="button"
+            class="btn btn-ghost btn-sm btn-square focus-ring"
+            x-data
+            x-on:click="$store.theme.toggle()"
+            aria-label="Toggle theme"
+          >
+            <span x-show="!$store.theme.dark">
+              <Icon name="moon" size="sm" />
+            </span>
+            <span x-show="$store.theme.dark" x-cloak>
+              <Icon name="sun" size="sm" />
+            </span>
+          </button>
+        )}
+
+        <Button href="#waitlist" variant="primary" size="sm" class="hidden sm:inline-flex">
+          Join Waitlist
+        </Button>
+
+        <!-- Mobile Menu Button -->
+        <div class="md:hidden" x-data="{ open: false }">
+          <button
+            type="button"
+            class="btn btn-ghost btn-sm btn-square focus-ring"
+            x-on:click="open = !open"
+            aria-expanded="false"
+            x-bind:aria-expanded="open"
+            aria-controls="mobile-menu"
+            aria-label="Toggle menu"
+          >
+            <span x-show="!open">
+              <Icon name="menu" size="md" />
+            </span>
+            <span x-show="open" x-cloak>
+              <Icon name="close" size="md" />
+            </span>
+          </button>
+
+          <!-- Mobile Menu -->
+          <div
+            id="mobile-menu"
+            class="absolute left-0 right-0 top-16 border-b border-base-200 bg-base-100 p-4 shadow-lg"
+            x-show="open"
+            x-cloak
+            x-transition:enter="transition ease-out duration-200"
+            x-transition:enter-start="opacity-0 -translate-y-2"
+            x-transition:enter-end="opacity-100 translate-y-0"
+            x-transition:leave="transition ease-in duration-150"
+            x-transition:leave-start="opacity-100 translate-y-0"
+            x-transition:leave-end="opacity-0 -translate-y-2"
+            x-on:click.outside="open = false"
+          >
+            <div class="flex flex-col gap-1">
+              {navLinks.map((link) => (
+                <NavLink href={link.href} currentPath={currentPath} class="w-full">
+                  {link.label}
+                </NavLink>
+              ))}
+              <div class="pt-4 mt-4 border-t border-base-200">
+                <Button href="#waitlist" variant="primary" fullWidth>
+                  Join Waitlist
+                </Button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<style>
+  [x-cloak] {
+    display: none !important;
+  }
+</style>

@@ -1,0 +1,229 @@
+---
+/**
+ * Home page - Landing page for Mentormatic
+ * 
+ * @page /
+ */
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/organisms/Hero.astro';
+import FeatureCard from '../components/molecules/FeatureCard.astro';
+import StepCard from '../components/molecules/StepCard.astro';
+import TestimonialCard from '../components/molecules/TestimonialCard.astro';
+import Button from '../components/atoms/Button.astro';
+import Heading from '../components/atoms/Heading.astro';
+import Icon from '../components/atoms/Icon.astro';
+import { organizationSchema, websiteSchema } from '../lib/seo';
+
+const features = [
+  {
+    icon: 'lightning' as const,
+    title: 'AI-Powered Matching',
+    description: 'Our intelligent algorithm analyzes your startup\'s needs, stage, and goals to match you with the most relevant mentors.',
+  },
+  {
+    icon: 'shield' as const,
+    title: 'Vetted Mentors',
+    description: 'Every mentor goes through a rigorous vetting process. Only experienced operators and investors make the cut.',
+  },
+  {
+    icon: 'calendar' as const,
+    title: 'Easy Scheduling',
+    description: 'Book sessions directly through the platform. No back-and-forth emails, just seamless scheduling.',
+  },
+  {
+    icon: 'users' as const,
+    title: 'Diverse Network',
+    description: 'Access mentors across industries, stages, and expertise areas. Find the perfect fit for your unique challenges.',
+  },
+  {
+    icon: 'chat' as const,
+    title: 'Ongoing Support',
+    description: 'Build lasting relationships with mentors. Get continuous guidance as your startup grows and evolves.',
+  },
+  {
+    icon: 'star' as const,
+    title: 'Quality Guaranteed',
+    description: 'Not satisfied? We\'ll match you with another mentor at no extra cost. Your success is our priority.',
+  },
+];
+
+const steps = [
+  {
+    step: 1,
+    title: 'Create Your Profile',
+    description: 'Tell us about your startup, your challenges, and what kind of guidance you\'re looking for.',
+  },
+  {
+    step: 2,
+    title: 'Get Matched',
+    description: 'Our AI analyzes your profile and recommends mentors who best fit your needs and goals.',
+  },
+  {
+    step: 3,
+    title: 'Start Growing',
+    description: 'Book sessions, get actionable advice, and accelerate your startup\'s growth with expert guidance.',
+  },
+];
+
+const testimonials = [
+  {
+    quote: 'Mentormatic connected me with a mentor who had scaled a similar company. His insights saved us months of trial and error.',
+    author: 'Sarah Kim',
+    role: 'CEO, DataFlow (YC W23)',
+  },
+  {
+    quote: 'The AI matching is spot-on. Within a week, I was having weekly calls with an advisor who truly understood our B2B SaaS challenges.',
+    author: 'Marcus Chen',
+    role: 'Founder, CloudSync',
+  },
+  {
+    quote: 'As a first-time founder, having access to experienced mentors has been invaluable. Mentormatic made it incredibly easy.',
+    author: 'Priya Patel',
+    role: 'Co-founder, HealthBridge',
+  },
+];
+
+const logos = [
+  'Y Combinator',
+  'Sequoia',
+  'a16z',
+  'First Round',
+  'Techstars',
+];
+---
+
+<BaseLayout
+  title=""
+  description="Connect with vetted mentors who understand your startup journey. AI-powered matching to find the perfect mentor for early-stage founders."
+  jsonLd={[organizationSchema, websiteSchema]}
+>
+  <main id="main-content">
+    <!-- Hero -->
+    <Hero
+      headline="Building the Interface for Innovation"
+      subheadline="Connect with vetted mentors who understand your startup journey. Our AI matches you with advisors who've been where you're going."
+    />
+
+    <!-- Social Proof Strip -->
+    <section class="border-y border-base-200 bg-base-200/50 py-8">
+      <div class="container-max px-4 sm:px-6 lg:px-8">
+        <p class="text-center text-sm text-base-content/50 mb-6">
+          Trusted by founders backed by
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-8 md:gap-12">
+          {logos.map((logo) => (
+            <div class="text-base-content/30 font-semibold text-lg">
+              {logo}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="section-padding">
+      <div class="container-max">
+        <div class="text-center mb-12">
+          <Heading level={2} centered>
+            How It Works
+          </Heading>
+          <p class="mt-4 text-lg text-base-content/70 max-w-2xl mx-auto">
+            Get matched with your ideal mentor in three simple steps.
+          </p>
+        </div>
+
+        <div class="grid gap-8 md:grid-cols-3 max-w-4xl mx-auto">
+          {steps.map((step) => (
+            <StepCard
+              step={step.step}
+              title={step.title}
+              description={step.description}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="section-padding bg-base-200/30">
+      <div class="container-max">
+        <div class="text-center mb-12">
+          <Heading level={2} centered>
+            Everything You Need to Succeed
+          </Heading>
+          <p class="mt-4 text-lg text-base-content/70 max-w-2xl mx-auto">
+            A complete platform designed to connect founders with the guidance they need.
+          </p>
+        </div>
+
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {features.map((feature) => (
+            <FeatureCard
+              icon={feature.icon}
+              title={feature.title}
+              description={feature.description}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="section-padding">
+      <div class="container-max">
+        <div class="text-center mb-12">
+          <Heading level={2} centered>
+            What Founders Say
+          </Heading>
+          <p class="mt-4 text-lg text-base-content/70 max-w-2xl mx-auto">
+            Join thousands of founders who've accelerated their growth with Mentormatic.
+          </p>
+        </div>
+
+        <div class="grid gap-6 md:grid-cols-3">
+          {testimonials.map((testimonial) => (
+            <TestimonialCard
+              quote={testimonial.quote}
+              author={testimonial.author}
+              role={testimonial.role}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="waitlist" class="section-padding bg-gradient-to-br from-primary/10 via-base-100 to-secondary/10">
+      <div class="container-max text-center">
+        <Heading level={2} centered>
+          Ready to Find Your Perfect Mentor?
+        </Heading>
+        <p class="mt-4 text-lg text-base-content/70 max-w-2xl mx-auto mb-8">
+          Join our waitlist and be the first to get matched with world-class mentors.
+        </p>
+
+        <div class="max-w-md mx-auto">
+          <form class="flex flex-col sm:flex-row gap-3">
+            <label for="waitlist-email" class="sr-only">Email address</label>
+            <input
+              type="email"
+              id="waitlist-email"
+              name="email"
+              placeholder="Enter your email"
+              required
+              autocomplete="email"
+              class="input input-bordered flex-1"
+            />
+            <Button type="submit" variant="primary">
+              Join Waitlist
+            </Button>
+          </form>
+          <p class="mt-3 text-sm text-base-content/50">
+            No spam, ever. Unsubscribe anytime.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

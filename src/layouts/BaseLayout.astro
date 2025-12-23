@@ -1,0 +1,130 @@
+---
+/**
+ * Base layout component
+ * Provides consistent page structure with SEO, accessibility, and Alpine.js
+ * 
+ * @component BaseLayout
+ * @example
+ * ```astro
+ * <BaseLayout title="Home" description="Welcome to Mentormatic">
+ *   <main>Page content</main>
+ * </BaseLayout>
+ * ```
+ */
+
+import Header from '../components/organisms/Header.astro';
+import Footer from '../components/organisms/Footer.astro';
+import { isEnabled } from '../lib/flags';
+import { getFullTitle, getCanonicalUrl, SITE } from '../lib/seo';
+import '../styles/global.astro';
+
+export interface Props {
+  /** Page title */
+  title?: string;
+  /** Meta description */
+  description?: string;
+  /** Canonical path (relative) */
+  canonical?: string;
+  /** Page type for OG */
+  ogType?: 'website' | 'article';
+  /** Robots directive */
+  robots?: string;
+  /** Structured data JSON-LD */
+  jsonLd?: object | object[];
+  /** Hide header */
+  hideHeader?: boolean;
+  /** Hide footer */
+  hideFooter?: boolean;
+}
+
+const {
+  title = '',
+  description = SITE.defaultDescription,
+  canonical = Astro.url.pathname,
+  ogType = 'website',
+  robots = 'index, follow',
+  jsonLd,
+  hideHeader = false,
+  hideFooter = false,
+} = Astro.props;
+
+const fullTitle = getFullTitle(title);
+const canonicalUrl = getCanonicalUrl(canonical);
+const showThemeToggle = isEnabled('THEME_TOGGLE');
+const currentPath = Astro.url.pathname;
+
+// Prepare JSON-LD
+const jsonLdScripts = jsonLd 
+  ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd])
+  : [];
+---
+
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+    
+    <!-- Primary Meta Tags -->
+    <title>{fullTitle}</title>
+    <meta name="title" content={fullTitle} />
+    <meta name="description" content={description} />
+    <meta name="robots" content={robots} />
+    <link rel="canonical" href={canonicalUrl} />
+    
+    <!-- Open Graph -->
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:site_name" content={SITE.name} />
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content={canonicalUrl} />
+    <meta property="twitter:title" content={fullTitle} />
+    <meta property="twitter:description" content={description} />
+    <meta property="twitter:site" content={SITE.twitterHandle} />
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    
+    <!-- Theme initialization (prevent flash) -->
+    <script is:inline>
+      (function() {
+        const stored = localStorage.getItem('theme');
+        const preferred = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        const theme = stored || preferred;
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
+    </script>
+    
+    <!-- JSON-LD Structured Data -->
+    {jsonLdScripts.map((data) => (
+      <script type="application/ld+json" set:html={JSON.stringify(data)} />
+    ))}
+  </head>
+  
+  <body class="min-h-screen bg-base-100 text-base-content antialiased">
+    <!-- Skip to content link -->
+    <a href="#main-content" class="skip-to-content">
+      Skip to main content
+    </a>
+
+    {!hideHeader && (
+      <Header currentPath={currentPath} showThemeToggle={showThemeToggle} />
+    )}
+
+    <slot />
+
+    {!hideFooter && (
+      <Footer />
+    )}
+
+    <!-- Alpine.js -->
+    <script>
+      import '../scripts/alpine-init.ts';
+    </script>
+  </body>
+</html>

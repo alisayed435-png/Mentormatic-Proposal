@@ -1,0 +1,100 @@
+---
+/**
+ * Textarea atom component
+ * Accessible multiline text input with label and error handling
+ * 
+ * @component Textarea
+ * @example
+ * ```astro
+ * <Textarea
+ *   label="Message"
+ *   name="message"
+ *   rows={5}
+ *   required
+ * />
+ * ```
+ */
+
+export interface Props {
+  /** Textarea label text */
+  label: string;
+  /** Textarea name attribute */
+  name: string;
+  /** Placeholder text */
+  placeholder?: string;
+  /** Number of visible rows */
+  rows?: number;
+  /** Required field */
+  required?: boolean;
+  /** Disabled state */
+  disabled?: boolean;
+  /** Error message */
+  error?: string;
+  /** Help text displayed below textarea */
+  helpText?: string;
+  /** Alpine.js x-model binding */
+  xModel?: string;
+  /** Additional CSS classes */
+  class?: string;
+}
+
+const {
+  label,
+  name,
+  placeholder = '',
+  rows = 4,
+  required = false,
+  disabled = false,
+  error = '',
+  helpText = '',
+  xModel,
+  class: className = '',
+} = Astro.props;
+
+const textareaId = `textarea-${name}`;
+const errorId = `${textareaId}-error`;
+const helpId = `${textareaId}-help`;
+
+const textareaClasses = [
+  'textarea',
+  'textarea-bordered',
+  'w-full',
+  'resize-y',
+  error ? 'textarea-error' : '',
+  className,
+].filter(Boolean).join(' ');
+---
+
+<div class="form-control w-full">
+  <label class="label" for={textareaId}>
+    <span class="label-text font-medium">
+      {label}
+      {required && <span class="text-error ml-1" aria-hidden="true">*</span>}
+    </span>
+  </label>
+  
+  <textarea
+    id={textareaId}
+    name={name}
+    placeholder={placeholder}
+    rows={rows}
+    required={required}
+    disabled={disabled}
+    class={textareaClasses}
+    aria-invalid={error ? 'true' : undefined}
+    aria-describedby={error ? errorId : helpText ? helpId : undefined}
+    {...(xModel && { 'x-model': xModel })}
+  ></textarea>
+  
+  {error && (
+    <div id={errorId} class="label" role="alert">
+      <span class="label-text-alt text-error">{error}</span>
+    </div>
+  )}
+  
+  {helpText && !error && (
+    <div id={helpId} class="label">
+      <span class="label-text-alt text-base-content/60">{helpText}</span>
+    </div>
+  )}
+</div>

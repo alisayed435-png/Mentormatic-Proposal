@@ -1,0 +1,54 @@
+---
+/**
+ * StepCard molecule component
+ * Display a numbered step with title and description
+ * 
+ * @component StepCard
+ * @example
+ * ```astro
+ * <StepCard
+ *   step={1}
+ *   title="Create Profile"
+ *   description="Tell us about your startup and goals"
+ * />
+ * ```
+ */
+
+export interface Props {
+  /** Step number */
+  step: number;
+  /** Step title */
+  title: string;
+  /** Step description */
+  description: string;
+  /** Additional CSS classes */
+  class?: string;
+}
+
+const {
+  step,
+  title,
+  description,
+  class: className = '',
+} = Astro.props;
+
+const classes = [
+  'flex items-start gap-4',
+  className,
+].filter(Boolean).join(' ');
+---
+
+<div class={classes}>
+  <div class="flex-shrink-0 w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+    <span class="text-primary font-bold">{step}</span>
+  </div>
+  
+  <div>
+    <h3 class="font-semibold text-lg text-base-content mb-1">
+      {title}
+    </h3>
+    <p class="text-base-content/70">
+      {description}
+    </p>
+  </div>
+</div>

@@ -1,0 +1,106 @@
+---
+/**
+ * Contact page - Contact form and information
+ * 
+ * @page /contact
+ */
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactForm from '../components/organisms/ContactForm.astro';
+import Heading from '../components/atoms/Heading.astro';
+import Icon from '../components/atoms/Icon.astro';
+import { getBreadcrumbSchema, SITE } from '../lib/seo';
+
+const contactInfo = [
+  {
+    icon: 'mail' as const,
+    label: 'Email',
+    value: 'hello@mentormatic.io',
+    href: 'mailto:hello@mentormatic.io',
+  },
+  {
+    icon: 'location' as const,
+    label: 'Location',
+    value: 'San Francisco, CA',
+    href: null,
+  },
+  {
+    icon: 'clock' as const,
+    label: 'Response Time',
+    value: 'Within 24 hours',
+    href: null,
+  },
+];
+
+const breadcrumbSchema = getBreadcrumbSchema([
+  { name: 'Home', url: SITE.url },
+  { name: 'Contact', url: `${SITE.url}/contact` },
+]);
+---
+
+<BaseLayout
+  title="Contact Us"
+  description="Get in touch with the Mentormatic team. We're here to help with questions about our platform, partnerships, or anything else."
+  jsonLd={breadcrumbSchema}
+>
+  <main id="main-content" class="section-padding">
+    <div class="container-max">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-16">
+        <!-- Left Column - Info -->
+        <div>
+          <Heading level={1}>
+            Get in Touch
+          </Heading>
+          <p class="mt-4 text-lg text-base-content/70">
+            Have a question or want to learn more about Mentormatic? We'd love to hear from you. 
+            Fill out the form and we'll get back to you within 24 hours.
+          </p>
+
+          <div class="mt-12 space-y-6">
+            {contactInfo.map((item) => (
+              <div class="flex items-start gap-4">
+                <div class="flex-shrink-0 w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center">
+                  <Icon name={item.icon} size="lg" class="text-primary" />
+                </div>
+                <div>
+                  <h2 class="font-medium text-base-content">{item.label}</h2>
+                  {item.href ? (
+                    <a 
+                      href={item.href} 
+                      class="text-base-content/70 hover:text-primary transition-colors"
+                    >
+                      {item.value}
+                    </a>
+                  ) : (
+                    <p class="text-base-content/70">{item.value}</p>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <!-- FAQ Teaser -->
+          <div class="mt-12 p-6 bg-base-200/50 rounded-xl">
+            <h2 class="font-semibold text-base-content mb-2">Looking for answers?</h2>
+            <p class="text-base-content/70 text-sm mb-4">
+              Check out our FAQ section for quick answers to common questions.
+            </p>
+            <a href="/pricing#faq" class="link link-primary text-sm">
+              View FAQ →
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column - Form -->
+        <div>
+          <div class="bg-base-100 border border-base-200 rounded-2xl p-6 lg:p-8">
+            <h2 class="text-xl font-semibold text-base-content mb-6">
+              Send us a message
+            </h2>
+            <ContactForm />
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</BaseLayout>

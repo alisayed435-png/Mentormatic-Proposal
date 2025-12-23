@@ -1,0 +1,58 @@
+---
+/**
+ * Avatar atom component
+ * Display user initials in a circular badge
+ * 
+ * @component Avatar
+ * @example
+ * ```astro
+ * <Avatar initials="JD" size="lg" />
+ * <Avatar initials="AS" variant="secondary" />
+ * ```
+ */
+
+export interface Props {
+  /** Two-letter initials to display */
+  initials: string;
+  /** Avatar size */
+  size?: 'sm' | 'md' | 'lg' | 'xl';
+  /** Color variant */
+  variant?: 'primary' | 'secondary' | 'accent' | 'neutral';
+  /** Additional CSS classes */
+  class?: string;
+}
+
+const {
+  initials,
+  size = 'md',
+  variant = 'primary',
+  class: className = '',
+} = Astro.props;
+
+const sizeClasses: Record<string, string> = {
+  sm: 'w-8 h-8 text-sm',
+  md: 'w-12 h-12 text-base',
+  lg: 'w-16 h-16 text-xl',
+  xl: 'w-20 h-20 text-2xl',
+};
+
+const variantClasses: Record<string, string> = {
+  primary: 'bg-primary text-primary-content',
+  secondary: 'bg-secondary text-secondary-content',
+  accent: 'bg-accent text-accent-content',
+  neutral: 'bg-neutral text-neutral-content',
+};
+
+const classes = [
+  'inline-flex items-center justify-center',
+  'rounded-full font-semibold',
+  'select-none',
+  sizeClasses[size],
+  variantClasses[variant],
+  className,
+].filter(Boolean).join(' ');
+---
+
+<div class={classes} aria-hidden="true">
+  {initials.toUpperCase().slice(0, 2)}
+</div>

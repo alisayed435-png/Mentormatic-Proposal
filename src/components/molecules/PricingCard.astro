@@ -1,0 +1,142 @@
+---
+/**
+ * PricingCard molecule component
+ * Display a pricing tier with features
+ * 
+ * @component PricingCard
+ * @example
+ * ```astro
+ * <PricingCard
+ *   name="Pro"
+ *   price={49}
+ *   period="month"
+ *   features={['Unlimited sessions', 'Priority support']}
+ *   featured
+ * />
+ * ```
+ */
+
+import Button from '../atoms/Button.astro';
+import Icon from '../atoms/Icon.astro';
+import Badge from '../atoms/Badge.astro';
+
+export interface Props {
+  /** Plan name */
+  name: string;
+  /** Plan description */
+  description: string;
+  /** Monthly price */
+  price: number;
+  /** Yearly price (optional for toggle) */
+  yearlyPrice?: number;
+  /** Price period label */
+  period?: string;
+  /** List of features */
+  features: string[];
+  /** Highlight as featured/recommended */
+  featured?: boolean;
+  /** CTA button text */
+  ctaText?: string;
+  /** CTA button href */
+  ctaHref?: string;
+  /** Show yearly price (for toggle) */
+  showYearly?: boolean;
+  /** Additional CSS classes */
+  class?: string;
+}
+
+const {
+  name,
+  description,
+  price,
+  yearlyPrice,
+  period = 'month',
+  features,
+  featured = false,
+  ctaText = 'Get Started',
+  ctaHref = '#',
+  showYearly = false,
+  class: className = '',
+} = Astro.props;
+
+const displayPrice = showYearly && yearlyPrice ? yearlyPrice : price;
+const displayPeriod = showYearly ? 'year' : period;
+
+const classes = [
+  'card',
+  'rounded-2xl p-6 lg:p-8',
+  'flex flex-col h-full',
+  'transition-all duration-300',
+  featured 
+    ? 'bg-base-100 border-2 border-primary shadow-2xl scale-[1.02] lg:scale-105 relative z-10 ring-4 ring-primary/20' 
+    : 'bg-base-100 border border-base-200 shadow-lg hover:shadow-xl hover:-translate-y-1',
+  className,
+].filter(Boolean).join(' ');
+---
+
+<div class={classes}>
+  {featured && (
+    <div class="absolute -top-4 left-1/2 -translate-x-1/2">
+      <span class="bg-primary text-primary-content text-xs font-bold px-4 py-1.5 rounded-full shadow-lg">
+        Most Popular
+      </span>
+    </div>
+  )}
+  
+  <div class="mb-6">
+    <h3 class={`text-2xl font-bold mb-2 ${featured ? 'text-primary' : 'text-base-content'}`}>
+      {name}
+    </h3>
+    <p class="text-sm leading-relaxed text-base-content/60">
+      {description}
+    </p>
+  </div>
+  
+  <div class={`mb-8 pb-6 border-b ${featured ? 'border-primary/20' : 'border-base-200'}`}>
+    <div class="flex items-baseline gap-1">
+      <span class={`text-lg font-medium ${featured ? 'text-primary' : 'text-base-content'}`}>$</span>
+      <span class={`text-5xl font-extrabold tracking-tight ${featured ? 'text-primary' : 'text-base-content'}`}>
+        {displayPrice}
+      </span>
+      <span class="text-sm ml-1 text-base-content/50">
+        /{displayPeriod}
+      </span>
+    </div>
+    {yearlyPrice && !showYearly && (
+      <p class="text-xs mt-2 text-base-content/50">
+        or ${yearlyPrice}/mo billed yearly (save 20%)
+      </p>
+    )}
+  </div>
+  
+  <ul class="space-y-4 mb-8 flex-grow">
+    {features.map((feature) => (
+      <li class="flex items-start gap-3">
+        <span class={`flex-shrink-0 w-5 h-5 rounded-full flex items-center justify-center ${featured ? 'bg-primary/10' : 'bg-success/10'}`}>
+          <Icon 
+            name="check" 
+            size="xs" 
+            class={`${featured ? 'text-primary' : 'text-success'}`} 
+          />
+        </span>
+        <span class="text-sm leading-relaxed text-base-content/70">
+          {feature}
+        </span>
+      </li>
+    ))}
+  </ul>
+  
+  <div class="mt-auto">
+    <Button
+      href={ctaHref}
+      variant="primary"
+      fullWidth
+      class={featured ? 'shadow-lg' : ''}
+    >
+      {ctaText}
+    </Button>
+    <p class="text-xs text-center mt-3 text-base-content/50">
+      14-day free trial · No credit card required
+    </p>
+  </div>
+</div>

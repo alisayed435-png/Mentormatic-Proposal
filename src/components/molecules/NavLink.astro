@@ -1,0 +1,48 @@
+---
+/**
+ * NavLink molecule component
+ * Navigation link with active state handling
+ * 
+ * @component NavLink
+ * @example
+ * ```astro
+ * <NavLink href="/about" currentPath={Astro.url.pathname}>About</NavLink>
+ * ```
+ */
+
+export interface Props {
+  /** Link destination */
+  href: string;
+  /** Current page path for active state */
+  currentPath: string;
+  /** Additional CSS classes */
+  class?: string;
+}
+
+const {
+  href,
+  currentPath,
+  class: className = '',
+} = Astro.props;
+
+const isActive = currentPath === href || 
+  (href !== '/' && currentPath.startsWith(href));
+
+const classes = [
+  'inline-flex items-center px-3 py-2 text-sm font-medium',
+  'rounded-lg transition-colors',
+  'focus-ring',
+  isActive 
+    ? 'text-primary bg-primary/10' 
+    : 'text-base-content/70 hover:text-base-content hover:bg-base-200',
+  className,
+].filter(Boolean).join(' ');
+---
+
+<a 
+  href={href} 
+  class={classes}
+  aria-current={isActive ? 'page' : undefined}
+>
+  <slot />
+</a>

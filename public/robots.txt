@@ -1,0 +1,12 @@
+# Robots.txt for Mentormatic
+# https://mentormatic.io
+
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://mentormatic.io/sitemap-index.xml
+
+# Block admin and API routes (if any)
+Disallow: /api/
+Disallow: /_

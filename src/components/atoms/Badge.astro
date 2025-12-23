@@ -1,0 +1,57 @@
+---
+/**
+ * Badge atom component
+ * Display status indicators and labels
+ * 
+ * @component Badge
+ * @example
+ * ```astro
+ * <Badge variant="success">Available</Badge>
+ * <Badge variant="warning" size="lg">Limited</Badge>
+ * ```
+ */
+
+export interface Props {
+  /** Badge style variant */
+  variant?: 'neutral' | 'primary' | 'secondary' | 'accent' | 'success' | 'warning' | 'error' | 'info' | 'outline';
+  /** Badge size */
+  size?: 'sm' | 'md' | 'lg';
+  /** Additional CSS classes */
+  class?: string;
+}
+
+const {
+  variant = 'neutral',
+  size = 'md',
+  class: className = '',
+} = Astro.props;
+
+const variantClasses: Record<string, string> = {
+  neutral: 'badge-neutral',
+  primary: 'badge-primary',
+  secondary: 'badge-secondary',
+  accent: 'badge-accent',
+  success: 'badge-success',
+  warning: 'badge-warning',
+  error: 'badge-error',
+  info: 'badge-info',
+  outline: 'badge-outline',
+};
+
+const sizeClasses: Record<string, string> = {
+  sm: 'badge-sm',
+  md: '',
+  lg: 'badge-lg',
+};
+
+const classes = [
+  'badge',
+  variantClasses[variant],
+  sizeClasses[size],
+  className,
+].filter(Boolean).join(' ');
+---
+
+<span class={classes}>
+  <slot />
+</span>

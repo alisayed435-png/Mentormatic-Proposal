@@ -1,0 +1,60 @@
+---
+/**
+ * Card molecule component
+ * Flexible card container with optional header and footer
+ * 
+ * @component Card
+ * @example
+ * ```astro
+ * <Card>
+ *   <p>Card content</p>
+ * </Card>
+ * <Card variant="bordered" padding="lg">
+ *   <p>Bordered card with large padding</p>
+ * </Card>
+ * ```
+ */
+
+export interface Props {
+  /** Card style variant */
+  variant?: 'default' | 'bordered' | 'elevated';
+  /** Content padding size */
+  padding?: 'sm' | 'md' | 'lg';
+  /** Enable hover effect */
+  hover?: boolean;
+  /** Additional CSS classes */
+  class?: string;
+}
+
+const {
+  variant = 'default',
+  padding = 'md',
+  hover = false,
+  class: className = '',
+} = Astro.props;
+
+const variantClasses: Record<string, string> = {
+  default: 'bg-base-100',
+  bordered: 'bg-base-100 border border-base-300',
+  elevated: 'bg-base-100 shadow-lg',
+};
+
+const paddingClasses: Record<string, string> = {
+  sm: 'p-4',
+  md: 'p-6',
+  lg: 'p-8',
+};
+
+const classes = [
+  'card',
+  'rounded-xl',
+  variantClasses[variant],
+  paddingClasses[padding],
+  hover ? 'card-hover' : '',
+  className,
+].filter(Boolean).join(' ');
+---
+
+<div class={classes}>
+  <slot />
+</div>
