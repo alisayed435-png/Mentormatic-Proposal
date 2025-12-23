@@ -105,66 +105,75 @@ const breadcrumbSchema = getBreadcrumbSchema([
         <!-- Results -->
         <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           <template x-for="mentor in filteredMentors" :key="mentor.id">
-            <article class="card bg-base-100 border border-base-200 rounded-xl p-6 card-hover">
-              <div class="flex items-start gap-4">
+            <article class="card bg-base-100 border border-base-200 rounded-2xl p-6 shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col h-full">
+              <!-- Header with Avatar and Info -->
+              <div class="flex items-start gap-4 mb-4">
                 <div 
-                  class="flex-shrink-0 w-16 h-16 rounded-full flex items-center justify-center text-xl font-semibold"
+                  class="flex-shrink-0 w-14 h-14 rounded-full flex items-center justify-center text-lg font-bold shadow-md"
                   :class="{
-                    'bg-primary text-primary-content': mentor.name.length % 4 === 0,
-                    'bg-secondary text-secondary-content': mentor.name.length % 4 === 1,
-                    'bg-accent text-accent-content': mentor.name.length % 4 === 2,
-                    'bg-neutral text-neutral-content': mentor.name.length % 4 === 3
+                    'bg-gradient-to-br from-primary to-primary/80 text-primary-content': mentor.name.length % 4 === 0,
+                    'bg-gradient-to-br from-secondary to-secondary/80 text-secondary-content': mentor.name.length % 4 === 1,
+                    'bg-gradient-to-br from-accent to-accent/80 text-accent-content': mentor.name.length % 4 === 2,
+                    'bg-gradient-to-br from-neutral to-neutral/80 text-neutral-content': mentor.name.length % 4 === 3
                   }"
                   x-text="mentor.name.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase()"
                   aria-hidden="true"
                 ></div>
                 
                 <div class="flex-1 min-w-0">
-                  <div class="flex items-center justify-between gap-2 mb-1">
-                    <h2 class="font-semibold text-lg text-base-content truncate" x-text="mentor.name"></h2>
-                    <span 
-                      class="badge badge-sm"
-                      :class="{
-                        'badge-success': mentor.availability === 'Available',
-                        'badge-warning': mentor.availability === 'Limited',
-                        'badge-error': mentor.availability === 'Waitlist'
-                      }"
-                      x-text="mentor.availability"
-                    ></span>
-                  </div>
-                  
-                  <p class="text-sm text-base-content/70 mb-2" x-text="`${mentor.role} · ${mentor.company}`"></p>
-                  
-                  <p class="text-sm text-base-content/60 line-clamp-2 mb-3" x-text="mentor.bio"></p>
-                  
-                  <div class="flex flex-wrap gap-1.5 mb-4">
-                    <template x-for="(skill, index) in mentor.expertise.slice(0, 3)" :key="skill">
-                      <span class="badge badge-outline badge-sm" x-text="skill"></span>
-                    </template>
-                    <template x-if="mentor.expertise.length > 3">
-                      <span class="badge badge-ghost badge-sm" x-text="`+${mentor.expertise.length - 3}`"></span>
-                    </template>
-                  </div>
-                  
-                  <div class="flex items-center gap-2 text-xs text-base-content/50 mb-4">
-                    <span x-text="`${mentor.yearsExperience} years experience`"></span>
-                    <span>·</span>
-                    <span x-text="mentor.industries.slice(0, 2).join(', ')"></span>
-                  </div>
+                  <h2 class="font-bold text-lg text-base-content truncate" x-text="mentor.name"></h2>
+                  <p class="text-sm text-base-content/60" x-text="`${mentor.role}`"></p>
+                  <p class="text-sm text-primary font-medium" x-text="mentor.company"></p>
                 </div>
+                
+                <span 
+                  class="badge badge-sm flex-shrink-0"
+                  :class="{
+                    'badge-success': mentor.availability === 'Available',
+                    'badge-warning': mentor.availability === 'Limited',
+                    'badge-error': mentor.availability === 'Waitlist'
+                  }"
+                  x-text="mentor.availability"
+                ></span>
               </div>
               
+              <!-- Bio -->
+              <p class="text-sm text-base-content/70 line-clamp-2 mb-4 flex-grow" x-text="mentor.bio"></p>
+              
+              <!-- Expertise Tags -->
+              <div class="flex flex-wrap gap-1.5 mb-4">
+                <template x-for="(skill, index) in mentor.expertise.slice(0, 3)" :key="skill">
+                  <span class="badge badge-outline badge-sm text-xs" x-text="skill"></span>
+                </template>
+                <template x-if="mentor.expertise.length > 3">
+                  <span class="badge badge-ghost badge-sm text-xs" x-text="`+${mentor.expertise.length - 3}`"></span>
+                </template>
+              </div>
+              
+              <!-- Meta Info -->
+              <div class="flex items-center gap-2 text-xs text-base-content/50 mb-4 pb-4 border-b border-base-200">
+                <span class="flex items-center gap-1">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                  </svg>
+                  <span x-text="`${mentor.yearsExperience} yrs exp`"></span>
+                </span>
+                <span>·</span>
+                <span x-text="mentor.industries.slice(0, 2).join(', ')"></span>
+              </div>
+              
+              <!-- Action Button -->
               {showMentorModal ? (
                 <button
                   type="button"
-                  class="btn btn-primary btn-sm w-full focus-ring"
+                  class="btn btn-primary btn-sm w-full mt-auto"
                   x-on:click="$store.modal.show(mentor.id)"
                   aria-haspopup="dialog"
                 >
                   View Profile
                 </button>
               ) : (
-                <button type="button" class="btn btn-primary btn-sm w-full focus-ring">
+                <button type="button" class="btn btn-primary btn-sm w-full mt-auto">
                   View Profile
                 </button>
               )}
